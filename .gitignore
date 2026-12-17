@@ -1,0 +1,33 @@
+# ---- 系统 / 编辑器临时文件 ----
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# ---- OpenWrt 本地编译产物（云端 Actions 编译，正常不会进入本仓）----
+/bin/
+/dl/
+/feeds/
+/package/
+/staging_dir/
+/build_dir/
+/tmp/
+/.config.old
+*.ipk
+*.manifest
+*.ovpk
+
+# ---- 固件镜像 ----
+*.img
+*.img.gz
+*.bin
+*.ubi
+*.squashfs
+*.tar.gz
+*.zip
+*.7z
