@@ -28,12 +28,12 @@
 | --- | --- |
 | 容器 Docker | dockerd、docker CLI、luci-app-dockerman（Web 管理）、ttyd（Web 终端）、fuse-overlayfs（overlay 存储）；containerd/runc/tini 由依赖自动补齐 |
 | 代理 | Passwall（luci-app-passwall） |
-| 4G/5G 拨号 | QModem、QModem 短信（quectel-CM） |
+| 4G/5G 拨号 | QModem、QModem 短信（quectel-CM-5G）；通用 QMI WWAN 驱动（kmod-usb-net-qmi-wwan） |
 | 网盘同步 | rclone（webui + ng） |
 | 流量加速 | Turbo ACC（BBR CCA + 流量分流） |
 | 动态域名 | DDNS（阿里云 / DNSPod） |
 | 基础工具 | 防火墙、opkg、文件传输、Argon 主题、htop、jq、curl、unzip |
-| USB 上网卡 | CDC-Ether / MBIM / NCM / RNDIS / 华为 CDC-NCM |
+| USB 上网卡 | QMI WWAN / CDC-Ether / MBIM / NCM / RNDIS / 华为 CDC-NCM |
 
 ### 编译与刷写提示
 
