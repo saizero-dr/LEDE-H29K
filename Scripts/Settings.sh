@@ -83,5 +83,13 @@ sed -i "s|OPENWRT_RELEASE=.*|OPENWRT_RELEASE=\"LEDE R$(TZ=UTC-8 date +'%y.%m.%d'
 sed -i '/CPU usage/a\                <tr><td width="33\%"><\%:Compile update\%></td><td><a target="_blank" href="https://github.com/aaaol/OpenWrt/releases">👇查看</a></td></tr>' package/lean/autocore/files/arm/index.htm
 sed -i '/CPU usage/a\                <tr><td width="33%\"><%:Compile update%></td><td><a target="_blank" href="https://github.com/aaaol/OpenWrt/releases">👇查看</a></td></tr>' package/lean/autocore/files/arm/index.htm
 
+# 兜底：QMI 驱动使用内核通用版，关闭在 6.18 内核下不兼容的厂商增强驱动
+sed -i 's/^CONFIG_PACKAGE_qmodem_INCLUDE_vendor-qmi-wwan=y/# CONFIG_PACKAGE_qmodem_INCLUDE_vendor-qmi-wwan is not set/' .config
+sed -i 's/^# CONFIG_PACKAGE_qmodem_INCLUDE_generic-qmi-wwan is not set/CONFIG_PACKAGE_qmodem_INCLUDE_generic-qmi-wwan=y/' .config
+sed -i 's/^CONFIG_PACKAGE_kmod-qmi_wwan_q=y/# CONFIG_PACKAGE_kmod-qmi_wwan_q is not set/' .config
+sed -i 's/^CONFIG_PACKAGE_kmod-qmi_wwan_f=y/# CONFIG_PACKAGE_kmod-qmi_wwan_f is not set/' .config
+sed -i 's/^CONFIG_PACKAGE_kmod-qmi_wwan_s=y/# CONFIG_PACKAGE_kmod-qmi_wwan_s is not set/' .config
+sed -i 's/^# CONFIG_PACKAGE_kmod-usb-net-qmi-wwan is not set/CONFIG_PACKAGE_kmod-usb-net-qmi-wwan=y/' .config
+
 echo "========================="
 echo " DIY2 配置完成……"
