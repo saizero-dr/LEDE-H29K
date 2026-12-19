@@ -91,5 +91,9 @@ sed -i 's/^CONFIG_PACKAGE_kmod-qmi_wwan_f=y/# CONFIG_PACKAGE_kmod-qmi_wwan_f is 
 sed -i 's/^CONFIG_PACKAGE_kmod-qmi_wwan_s=y/# CONFIG_PACKAGE_kmod-qmi_wwan_s is not set/' .config
 sed -i 's/^# CONFIG_PACKAGE_kmod-usb-net-qmi-wwan is not set/CONFIG_PACKAGE_kmod-usb-net-qmi-wwan=y/' .config
 
+# 兜底：短信转发只保留 next 版，避免与旧版 sms-forwarder 争抢 /etc/init.d/sms_forwarder
+sed -i 's/^CONFIG_PACKAGE_sms-forwarder=y/# CONFIG_PACKAGE_sms-forwarder is not set/' .config
+sed -i 's/^# CONFIG_PACKAGE_sms-forwarder-next is not set/CONFIG_PACKAGE_sms-forwarder-next=y/' .config
+
 echo "========================="
 echo " DIY2 配置完成……"
